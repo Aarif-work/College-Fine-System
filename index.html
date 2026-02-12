@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Late Entry Fine System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Ionicons for modern SVG icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+
+    <!-- Loading Overlay -->
+    <div id="loader" class="loading-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Login View -->
+    <section id="login-view">
+        <div class="card login-card">
+            <div class="login-logo">
+                <ion-icon name="school-outline"></ion-icon>
+            </div>
+            <h1 class="text-2xl font-bold mb-4">Fine Management</h1>
+            <p class="mb-6 text-muted">Admin Login</p>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <label class="input-label">Email</label>
+                    <input type="email" id="email" class="input-field" placeholder="admin@college.edu" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Password</label>
+                    <input type="password" id="password" class="input-field" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Login</button>
+            </form>
+            <p id="login-error" class="text-error text-sm mt-4 hidden">Invalid credentials</p>
+        </div>
+    </section>
+
+    <!-- Main Application -->
+    <main id="main-app" class="hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="app-title flex items-center gap-2">
+                <ion-icon name="shield-checkmark"></ion-icon> Late Entry System
+            </div>
+            <button id="logout-btn" class="logout-btn">
+                <ion-icon name="log-out-outline" size="large"></ion-icon>
+            </button>
+        </header>
+
+        <div class="app-container">
+
+            <!-- Tab: Dashboard -->
+            <section id="tab-dashboard" class="tab-content">
+                <div class="stats-grid">
+                    <div class="card stat-card">
+                        <span class="stat-label">Today Collection</span>
+                        <span class="stat-value" id="today-total">₹0</span>
+                    </div>
+                    <div class="card stat-card">
+                        <span class="stat-label">Monthly Total</span>
+                        <span class="stat-value" id="monthly-total">₹0</span>
+                    </div>
+                    <div class="card stat-card">
+                        <span class="stat-label">Students Today</span>
+                        <span class="stat-value" id="students-today">0</span>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <h2 class="text-lg font-bold mb-4">Recent Entries</h2>
+                    <div class="overflow-x-auto radius">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Dept</th>
+                                    <th>Fee</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-table-body">
+                                <tr>
+                                    <td colspan="4" class="text-center">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Add Entry -->
+            <section id="tab-add" class="tab-content hidden">
+                <div class="form-container" style="padding-top: 1.5rem;">
+                    <div class="card">
+                        <h2 class="text-xl font-bold mb-6">Add New Fine</h2>
+                        <form id="add-entry-form">
+                            <div class="input-group">
+                                <label class="input-label">Roll Number</label>
+                                <input type="number" id="roll-no" class="input-field" placeholder="e.g. 21005" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">Student Name</label>
+                                <input type="text" id="student-name" class="input-field" placeholder="Enter full name"
+                                    required>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="input-group w-full">
+                                    <label class="input-label">Department</label>
+                                    <select id="department" class="select-field" required>
+                                        <option value="">Select</option>
+                                        <option value="CSE">CSE</option>
+                                        <option value="ECE">ECE</option>
+                                        <option value="MECH">MECH</option>
+                                        <option value="CIVIL">CIVIL</option>
+                                        <option value="EEE">EEE</option>
+                                        <option value="MBA">MBA</option>
+                                    </select>
+                                </div>
+                                <div class="input-group w-full">
+                                    <label class="input-label">Year</label>
+                                    <select id="year" class="select-field" required>
+                                        <option value="1">1st</option>
+                                        <option value="2">2nd</option>
+                                        <option value="3">3rd</option>
+                                        <option value="4">4th</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">Date</label>
+                                <input type="date" id="date" class="input-field" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">Fee Amount (₹)</label>
+                                <input type="text" id="fee-amount" class="input-field" value="Loading..." readonly
+                                    style="background-color: #f1f5f9;">
+                                <small class="text-muted">Auto-fetched from Settings</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-full mt-4">
+                                <ion-icon name="add-circle-outline" class="mr-2"></ion-icon> Submit Fine
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: History -->
+            <section id="tab-history" class="tab-content hidden">
+                <div class="form-container" style="padding-top: 1.5rem;">
+                    <h2 class="text-xl font-bold mb-4">All Records</h2>
+
+                    <!-- Filters -->
+                    <div class="card mb-4">
+                        <div class="flex flex-col gap-2">
+                            <input type="text" id="search-input" class="input-field"
+                                placeholder="Search Name or Roll No">
+                            <div class="flex gap-2">
+                                <select id="filter-dept" class="select-field">
+                                    <option value="">All Depts</option>
+                                    <option value="CSE">CSE</option>
+                                    <option value="ECE">ECE</option>
+                                    <!-- Add others -->
+                                </select>
+                                <input type="date" id="filter-date" class="input-field">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto radius">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Roll</th>
+                                    <th>Name</th>
+                                    <th>Dept</th>
+                                    <th>Fee</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-target="tab-dashboard">
+                <ion-icon name="grid-outline" class="nav-icon"></ion-icon>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-target="tab-add">
+                <ion-icon name="add-circle" class="nav-icon" style="font-size: 2rem; color: var(--primary);"></ion-icon>
+                <span class="text-primary">Add</span>
+            </button>
+            <button class="nav-item" data-target="tab-history">
+                <ion-icon name="list-outline" class="nav-icon"></ion-icon>
+                <span>History</span>
+            </button>
+        </nav>
+    </main>
+
+    <!-- Toast / Notification -->
+    <div id="toast" class="hidden"
+        style="position: fixed; top: 20px; right: 20px; background: #333; color: #fff; padding: 12px 24px; border-radius: 8px; z-index: 1000;">
+        Notification
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
